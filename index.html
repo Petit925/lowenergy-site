@@ -109,6 +109,21 @@
   .social a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); color: var(--muted); transition: color .15s, border-color .15s; }
   .social a:hover { color: var(--teal); border-color: var(--teal); }
   .social svg { width: 18px; height: 18px; fill: currentColor; }
+  .quote { gap: 18px; }
+  .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px; }
+  .fgrid label { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--muted); }
+  .fgrid .wide { grid-column: 1 / -1; }
+  .fgrid input, .fgrid select, .fgrid textarea { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+  .fgrid input:focus, .fgrid select:focus, .fgrid textarea:focus { outline: none; border-color: var(--teal); }
+  .req { color: var(--teal); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .fact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 4px; }
+  .fact button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .fnote { color: var(--muted); font-size: 13.5px; flex: 1 1 260px; }
+  .fnote.ok { color: var(--teal); font-weight: 600; font-size: 15px; }
+  .fnote.err { color: #f38ba8; font-weight: 600; font-size: 15px; }
+  @media (max-width: 900px) { .fgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } }
   .callbar { display: none; }
   @media (max-width: 900px) {
     .hero .wrap, .contact { grid-template-columns: 1fr; }
@@ -140,6 +155,7 @@
     <nav aria-label="Розділи">
       <a href="#services">Послуги</a>
       <a href="#process">Як ми працюємо</a>
+      <a href="#quote">Розрахунок</a>
       <a href="#faq">Питання</a>
       <a href="#contact">Контакти</a>
       <a href="https://www.instagram.com/lowenergy_ua/" target="_blank" rel="noopener">Instagram</a>
@@ -157,7 +173,7 @@
         <p class="lead">Складаємо енергетичний сертифікат з реєстрацією в ЄДЕССБ, розробляємо розділ «Енергоефективність» для проєктної документації, проводимо енергоаудит і тепловізійне обстеження.</p>
         <div class="hero-cta">
           <a class="btn" href="tel:+380682029597">Зателефонувати</a>
-          <a class="btn btn-ghost" href="#services">Послуги і ціни</a>
+          <a class="btn btn-ghost" href="#quote">Розрахувати вартість</a>
         </div>
         <div class="trust">
           <span><b>4,8 ★</b> · 23 відгуки в Google · <a href="https://g.page/r/CZ2ugzn1FpomEBM/review" target="_blank" rel="noopener">залишити відгук</a></span>
@@ -259,6 +275,47 @@
     </div>
   </section>
 
+  <section id="quote">
+    <div class="wrap">
+      <h2>Розрахувати вартість</h2>
+      <p class="sub">Залиште кілька даних про об'єкт — зателефонуємо або напишемо з орієнтовною ціною і строком.</p>
+      <form class="quote card" id="quote-form" novalidate>
+        <div class="fgrid">
+          <label>Послуга
+            <select name="service" required>
+              <option>Енергетичний сертифікат</option>
+              <option>Розділ «Енергоефективність» у проєкті</option>
+              <option>Енергоаудит</option>
+              <option>Тепловізійне обстеження</option>
+              <option>Не знаю, потрібна консультація</option>
+            </select>
+          </label>
+          <label>Тип будівлі
+            <select name="building">
+              <option>Житловий будинок</option>
+              <option>Багатоквартирний будинок / ОСББ</option>
+              <option>Школа, садок, лікарня</option>
+              <option>Адмінбудівля / офіс</option>
+              <option>Виробнича / складська</option>
+              <option>Інше</option>
+            </select>
+          </label>
+          <label>Площа, м² <input name="area" inputmode="numeric" placeholder="напр. 1200"></label>
+          <label>Місто об'єкта <input name="city" placeholder="напр. Біла Церква"></label>
+          <label>Ваше ім'я <input name="name" autocomplete="name"></label>
+          <label>Телефон <span class="req">*</span> <input name="phone" type="tel" autocomplete="tel" placeholder="0XX XXX XX XX" required></label>
+          <label class="wide">Коментар <textarea name="comment" rows="3" placeholder="Стадія проєкту, терміни, що вже є з документації"></textarea></label>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <div class="fact">
+          <button class="btn" type="submit">Надіслати заявку</button>
+          <a class="btn btn-ghost" href="https://t.me/+380682029597" target="_blank" rel="noopener">Написати в Telegram</a>
+          <span class="fnote" id="quote-status">Надсилаючи заявку, ви погоджуєтесь, що ми зв'яжемося з вами за вказаними контактами.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section id="contact" class="alt">
     <div class="wrap contact">
       <div>
@@ -293,6 +350,34 @@
 </footer>
 
 <a class="btn callbar" href="tel:+380682029597">📞 Зателефонувати 068 202 9597</a>
+
+<script>
+(function () {
+  var FORM_URL = "https://script.google.com/macros/s/AKfycbzrHf2L-HBAhWbyG-l6zUdPfDhJx_MI0X7AntDiPIbIfux_SU1tZiXll2LMB3Q9K-bXgA/exec";
+  var form = document.getElementById("quote-form");
+  var status = document.getElementById("quote-status");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var phone = form.phone.value.replace(/\D/g, "");
+    if (phone.length < 9) { status.className = "fnote err"; status.textContent = "Вкажіть, будь ласка, телефон — так ми зможемо передзвонити."; form.phone.focus(); return; }
+    var data = new URLSearchParams(new FormData(form));
+    data.append("page", location.href);
+    var btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Надсилаємо…";
+    fetch(FORM_URL, { method: "POST", mode: "no-cors", body: data })
+      .then(function () {
+        form.reset();
+        status.className = "fnote ok";
+        status.textContent = "Дякуємо! Заявку отримали — зв'яжемося з вами найближчим часом.";
+      })
+      .catch(function () {
+        status.className = "fnote err";
+        status.textContent = "Не вдалося надіслати. Зателефонуйте, будь ласка: 068 202 9597.";
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = "Надіслати заявку"; });
+  });
+})();
+</script>
 
 </body>
 </html>
